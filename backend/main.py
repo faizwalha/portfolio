@@ -5,6 +5,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi.staticfiles import StaticFiles
 from groq import Groq
 from pydantic import BaseModel
 from pypdf import PdfReader
@@ -13,9 +14,15 @@ from pypdf import PdfReader
 BASE = Path(__file__).parent
 load_dotenv(BASE / ".env")
 
-client = Groq(api_key=os.environ["GROQ_API_KEY"])
 MODEL = "openai/gpt-oss-120b"
-CV = (BASE / "cv.md").read_text(encoding="utf-8")
+CV = (BASE / "CV.md").read_text(encoding="utf-8")
+
+
+def get_groq_client() -> Groq:
+    api_key = os.getenv("GROQ_API_KEY")
+    if not api_key:
+        raise HTTPException(503, "Service IA indisponible : configure GROQ_API_KEY.")
+    return Groq(api_key=api_key)
 
 # 2. Application
 app = FastAPI(title="Portfolio IA")
@@ -41,6 +48,7 @@ class ChatIn(BaseModel):
 @app.post("/api/chat")
 def chat(body: ChatIn):
     msgs = [{"role": "system", "content": SYSTEM}] + body.messages[-10:]
+    client = get_groq_client()
     r = client.chat.completions.create(model=MODEL, messages=msgs, temperature=0.3)
     return {"reply": r.choices[0].message.content}
 # 6. Score de compatibilité
@@ -86,6 +94,7 @@ async def match(text: str = Form(""), file: UploadFile | None = File(None)):
         raise HTTPException(400, "Offre trop courte (50 caractères minimum)")
 
     # 2. Appeler le LLM en mode JSON
+    client = get_groq_client()
     r = client.chat.completions.create(
         model=MODEL,
         messages=[{"role": "user", "content": MATCH_PROMPT.format(cv=CV, offer=offer[:8000])}],
@@ -110,8 +119,10 @@ async def match(text: str = Form(""), file: UploadFile | None = File(None)):
         
     }
 
-from fastapi.staticfiles import StaticFiles
 @app.get("/api/portfolio")
 def portfolio():
     return json.loads((BASE / "portfolio.json").read_text(encoding="utf-8"))
-app.mount("/", StaticFiles(directory=BASE.parent / "frontend", html=True), name="frontend")
+
+FRONTEND = BASE.parent / "frontend"
+if FRONTEND.is_dir():
+    app.mount("/", StaticFiles(directory=FRONTEND, html=True), name="frontend")
