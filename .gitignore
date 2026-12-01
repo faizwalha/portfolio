@@ -1,0 +1,16 @@
+# Secrets et variables d'environnement
+.env
+backend/.env
+
+# Environnements Python et caches
+.venv/
+__pycache__/
+*.pyc
+
+# Fichiers de build et bases locales
+.dist/
+*.db
+visits.db
+security_report.txt
+visits.db
+security_report.txt

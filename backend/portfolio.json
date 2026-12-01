@@ -1,0 +1,103 @@
+{
+  "experiences": [
+    {
+      "title": "IT Support Agent IA : Automatisation ITSM",
+      "company": "OliveSoft",
+      "period": "Juin - août 2026",
+      "description": "Conception et configuration d'un agent IA sous n8n pour automatiser le traitement des tickets ITSM via GLPI. Intégration de sous-workflows dédiés à la gestion des accès, rôles et permissions sur Jira, Confluence et OpenProject.",
+      "tags": ["n8n", "IA", "GLPI", "Jira", "Confluence", "OpenProject"]
+    },
+    {
+      "title": "Développement Web : Drupal 11",
+      "company": "OliveSoft",
+      "period": "Juin - août 2025",
+      "description": "Contribution au développement et à l'évolution du site web de l'entreprise sous Drupal 11. Configuration de modules, création et modification de pages, mise en place de workflows de modération de contenu et collaboration au suivi des tâches et déploiements via Azure DevOps.",
+      "tags": ["Drupal 11", "Git", "Azure DevOps", "Docker", "CI/CD"]
+    },
+    {
+      "title": "Projet de Fin d'Études : Supervision industrielle",
+      "company": "ECLAIR",
+      "period": "Janvier - mai 2024",
+      "description": "Développement d'une interface de supervision industrielle en temps réel pour le suivi de la production. Configuration de la communication avec un automate Delta via Modbus TCP/IP à l'aide d'un Raspberry Pi 4 et développement d'une interface graphique avec Tkinter.",
+      "tags": ["Python", "Raspberry Pi 4", "Modbus TCP/IP", "Tkinter", "Automatisation industrielle"]
+    }
+  ],
+  "projects": [
+    {
+      "title": "Projet ETL & Data Warehouse",
+      "period": "Projet académique",
+      "description": "Conception d'un processus ETL pour l'extraction, la transformation et le chargement de données. Mise en place d'un entrepôt de données avec modélisation dimensionnelle et exploitation analytique.",
+      "image": "images/etl-datawarehouse.jpg",
+      "tags": ["ETL", "SQL", "Data Warehouse", "SSIS", "BI"],
+      "links": { "github": "", "demo": "" }
+    },
+    {
+      "title": "Data Mining & Analyse exploratoire",
+      "period": "Projet académique",
+      "description": "Exploration, préparation et analyse de données afin d'identifier des tendances, des corrélations et des informations pertinentes à l'aide de techniques de Data Mining.",
+      "image": "images/data-mining.jpg",
+      "tags": ["Python", "Pandas", "Data Mining", "Data Analysis"],
+      "links": { "github": "", "demo": "" }
+    },
+    {
+      "title": "Machine Learning : Analyse prédictive",
+      "period": "Projet académique",
+      "description": "Étude de méthodes de Machine Learning comprenant la préparation des données, l'entraînement de modèles et l'évaluation de leurs performances dans un contexte d'analyse prédictive.",
+      "image": "images/machine-learning.jpg",
+      "tags": ["Python", "Machine Learning", "Scikit-learn", "Data Analysis"],
+      "links": { "github": "", "demo": "" }
+    },
+    {
+      "title": "Plateforme web d'agence de voyage",
+      "period": "Projet de développement web",
+      "description": "Développement d'une plateforme web pour une agence de voyage permettant de découvrir des destinations, consulter des offres et organiser des séjours.",
+      "image": "images/travel-agency.jpg",
+      "tags": ["Springboot", "Angular", "UI/UX"],
+      "links": { "github": "", "demo": "" }
+    },
+    {
+      "title": "Site e-commerce : Vente en ligne",
+      "period": "Projet de développement web",
+      "description": "Conception d'un site de vente en ligne intégrant un catalogue de produits, une navigation par catégories et un parcours d'achat utilisateur.",
+      "image": "images/ecommerce.jpg",
+      "tags": ["E-commerce", "Laravel", "Base de données"],
+      "links": { "github": "", "demo": "" }
+    },
+    {
+      "title": "Application de gestion des voyages",
+      "period": "Projet de développement web",
+      "description": "Développement d'une application web pour organiser et gérer les voyages, les destinations, les réservations et les informations clients.",
+      "image": "images/travel-management.jpg",
+      "tags": ["Web Development", "CRUD", "Blazor", ".Net"],
+      "links": { "github": "", "demo": "" }
+    },
+    {
+      "title": "Application mobile de suivi des médicaments",
+      "period": "Projet de développement mobile",
+      "description": "Application mobile Flutter d'accompagnement à la prise de médicaments, intégrant des API d'intelligence artificielle pour traduire les informations médicales et détecter les dates d'expiration à partir des données ou images des boîtes.",
+      "image": "images/Rappel Médicament _ suivi quotidien.png",
+      "tags": ["Flutter", "API d'IA", "Traduction automatique", "OCR", "Détection de dates", "Notifications mobiles"],
+      "links": { "github": "", "demo": "" }
+    }
+  ],
+  "skills": [
+    { "category": "Data Engineering", "items": ["Python", "SQL", "ETL", "Data Warehouse", "SSIS", "Modélisation dimensionnelle"] },
+    { "category": "Data Analytics & IA", "items": ["Pandas", "Data Mining", "Machine Learning", "Power BI"] },
+    { "category": "Automatisation & IA", "items": ["n8n", "Agents IA", "Workflows ITSM"] },
+    { "category": "Cloud & DevOps", "items": ["Azure", "GCP", "Git", "Azure DevOps"] },
+    { "category": "Développement Web", "items": ["Drupal 11", "Springboot", ".Net", "Angular","Laravel", "Jira", "Confluence", "GLPI","Flutter"] }
+  ],
+  "achievements": [
+    { "title": "1ère place, Hackathon DX", "issuer": "Distinction" },
+    { "title": "Fundamentals of Deep Learning", "issuer": "NVIDIA" },
+    { "title": "Introduction to Artificial Intelligence", "issuer": "NVIDIA" },
+    { "title": "Databricks Fundamentals", "issuer": "Databricks" },
+    { "title": "CCNA", "issuer": "Cisco" }
+  ],
+  "education": [
+    { "title": "Ingénierie informatique (3ème année)", "school": "Institut International de Technologie (IIT), Sfax", "period": "2024 - 2027" },
+    { "title": "Échange académique, M2 Data Management", "school": "ECE Paris, France", "period": "2026 - 2027" },
+    { "title": "Licence Nationale en Électronique, Électrotechnique et Automatique", "school": "Institut Supérieur de Gestion Industrielle de Sfax", "period": "2021 - 2024" },
+    { "title": "Baccalauréat Sciences Techniques", "school": "Lycée Majida Boulila", "period": "2020 - 2021" }
+  ]
+}

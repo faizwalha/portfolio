@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Faiz Walha | Portfolio IA</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; margin: 0; background: #0f172a; color: #e2e8f0; }
+main { max-width: 1000px; margin: 0 auto; padding: 32px 16px; }    h1 { margin: 0 0 4px; }
+    .sub { color: #94a3b8; margin-bottom: 24px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+    .tabs button { flex: 1; padding: 10px; border: 0; border-radius: 8px; cursor: pointer;
+                   background: #1e293b; color: #e2e8f0; font-size: 15px; }
+    .tabs button.active { background: #3b82f6; }
+    .panel { display: none; background: #1e293b; border-radius: 12px; padding: 16px; }
+    .panel.active { display: block; }
+    #messages { height: 340px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+    .msg { padding: 8px 12px; border-radius: 10px; max-width: 85%; white-space: pre-wrap; }
+    .user { background: #3b82f6; align-self: flex-end; }
+    .bot { background: #334155; align-self: flex-start; }
+    .row { display: flex; gap: 8px; }
+    input[type=text], textarea { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #475569;
+                                 background: #0f172a; color: #e2e8f0; font: inherit; }
+    textarea { min-height: 160px; resize: vertical; margin-bottom: 8px; }
+    .go { padding: 10px 18px; border: 0; border-radius: 8px; background: #3b82f6; color: #fff; cursor: pointer; }
+    .go:disabled { opacity: .5; cursor: wait; }
+    .bar { height: 14px; background: #334155; border-radius: 7px; overflow: hidden; margin: 8px 0; }
+    .bar div { height: 100%; width: 0; background: #22c55e; transition: width .6s; }
+    .big { font-size: 48px; font-weight: 700; }
+    .sub-scores { display: flex; gap: 16px; color: #94a3b8; font-size: 14px; }
+    h3 { margin: 16px 0 4px; }
+    ul { margin: 0; padding-left: 20px; }
+    .err { color: #f87171; }
+    
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="portfolio.css">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="#accueil">Faiz Walha</a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+    <ul id="menu">
+        <li><a href="#experience">Expérience</a></li>
+      <li><a href="#projets">Projets</a></li>
+      <li><a href="#formation">Formation</a></li>
+      <li><a href="#competences">Compétences</a></li>
+      <li><a href="#distinctions">Distinctions</a></li>
+      <li><a href="#assistant">Assistant IA</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+ <section id="accueil" class="section hero">
+  <img class="avatar" src="images/moi.png" alt="Photo de Faiz Walha"
+       onerror="this.style.display='none'">
+  <div>
+    <h1>Faiz Walha</h1>
+    <div class="sub">Third-Year Engineering Student at |IT | Exchange Student at ECE Paris - M2 Data Management | Seeking a Data Engineering / Data Analytics Internship</div>
+  </div>
+</section>
+
+ <section id="experience" class="section">
+  <h2>Expérience professionnelle</h2>
+  <div id="experiences" class="timeline"></div>
+</section>
+
+<section id="projets" class="section">
+  <h2>Projets académiques</h2>
+  <div class="carousel-wrap">
+    <button class="car-btn prev" id="prev" aria-label="Précédent" hidden>‹</button>
+    <div id="projects-grid" class="grid"></div>
+    <button class="car-btn next" id="next" aria-label="Suivant" hidden>›</button>
+  </div>
+</section>
+<section id="formation" class="section">
+  <h2>Formation</h2>
+  <div id="education" class="timeline"></div>
+</section>
+
+  <section id="competences" class="section">
+    <h2>Compétences</h2>
+    <div id="skills-grid" class="grid"></div>
+  </section>
+
+
+  <section id="distinctions" class="section">
+    <h2>Certifications et distinctions</h2>
+    <div id="achievements" class="badges"></div>
+  </section>
+
+ <section id="assistant" class="section narrow">
+  <h2>Assistant IA pour recruteurs</h2>
+
+  <div class="tabs">
+    <button id="tab-chat" class="active" type="button">Poser une question</button>
+    <button id="tab-match" type="button">Compatibilité avec une offre</button>
+  </div>
+
+  <!-- Panneau 1 : chat -->
+  <section id="panel-chat" class="panel active">
+    <div id="messages">
+      <div class="msg bot">Bonjour ! Posez-moi vos questions sur le parcours, les compétences ou la disponibilité de Faiz.</div>
+    </div>
+    <form id="chat-form" class="row">
+      <input type="text" id="chat-input" placeholder="Ex : Quelle est son expérience avec n8n ?" required>
+      <button class="go" type="submit">Envoyer</button>
+    </form>
+  </section>
+
+  <!-- Panneau 2 : matching -->
+  <section id="panel-match" class="panel">
+    <form id="match-form">
+      <textarea id="offer-text" placeholder="Collez ici une offre d'emploi ou la description d'un projet..."></textarea>
+      <div class="file-row">
+  <input type="file" id="offer-file" accept=".pdf" hidden>
+  <label for="offer-file" class="file-btn">📄 Choisir un PDF</label>
+  <span id="file-name" class="file-name">Aucun fichier</span>
+  <button type="button" id="file-clear" class="file-clear" hidden aria-label="Retirer le fichier">×</button>
+</div>
+
+      <button class="go" id="match-btn" type="submit">Calculer la compatibilité</button>
+    </form>
+    <div id="result" style="display:none">
+      <div class="big"><span id="score">0</span> %</div>
+      <div class="bar"><div id="bar"></div></div>
+      <div class="sub-scores">
+        <span>Compétences : <b id="s-skills"></b></span>
+        <span>Expérience : <b id="s-exp"></b></span>
+        <span>Formation : <b id="s-edu"></b></span>
+      </div>
+      <h3>Points forts</h3><ul id="strengths"></ul>
+      <h3>Points manquants</h3><ul id="gaps"></ul>
+      <p id="advice"></p>
+    </div>
+    <p id="match-error" class="err"></p>
+  </section>
+</section>
+</main>
+
+<button id="back-to-top" type="button" aria-label="Retour en haut">↑</button>
+
+<footer id="contact">
+  <p>Contact : <a href="mailto:walhafaiz@gmail.com">walhafaiz@gmail.com</a> ·
+     <a href="https://www.linkedin.com/in/faiz-walha-9143a525a/" target="_blank" rel="noopener">LinkedIn</a></p>
+</footer>
+
+ 
+</main>
+
+<dialog id="modal">
+  <button class="modal-close" id="modal-close" aria-label="Fermer">×</button>
+  <img id="modal-img" alt="">
+  <div class="modal-body">
+    <h2 id="modal-title"></h2>
+    <div class="period" id="modal-period"></div>
+    <p id="modal-desc"></p>
+    <h3>Ce que j'ai réalisé</h3>
+    <ul id="modal-points"></ul>
+    <div class="tags" id="modal-tags"></div>
+    <div class="links" id="modal-links"></div>
+  </div>
+</dialog>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+
+  // ---------- Onglets ----------
+  function showTab(name) {
+    ["chat", "match"].forEach((t) => {
+      $("tab-" + t).classList.toggle("active", t === name);
+      $("panel-" + t).classList.toggle("active", t === name);
+    });
+  }
+  $("tab-chat").onclick = () => showTab("chat");
+  $("tab-match").onclick = () => showTab("match");
+
+  // ---------- Chat ----------
+  const history = [];
+
+  function addMsg(role, text) {
+    const div = document.createElement("div");
+    div.className = "msg " + role;
+    div.textContent = text;            // textContent : jamais innerHTML avec du texte venant d'une IA
+    $("messages").appendChild(div);
+    $("messages").scrollTop = $("messages").scrollHeight;
+    return div;
+  }
+
+  $("chat-form").onsubmit = async (e) => {
+    e.preventDefault();
+    const text = $("chat-input").value.trim();
+    if (!text) return;
+    $("chat-input").value = "";
+    addMsg("user", text);
+    history.push({ role: "user", content: text });
+    const wait = addMsg("bot", "...");
+    try {
+      const r = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: history }),
+      });
+      if (!r.ok) throw new Error();
+      const { reply } = await r.json();
+      wait.textContent = reply;
+      history.push({ role: "assistant", content: reply });
+    } catch {
+      wait.textContent = "Erreur, réessayez dans un instant.";
+    }
+  };
+
+  // ---------- Matching ----------
+  function fillList(id, items) {
+    const ul = $(id);
+    ul.replaceChildren();
+    (items || []).forEach((t) => {
+      const li = document.createElement("li");
+      li.textContent = t;
+      ul.appendChild(li);
+    });
+  }
+
+  $("match-form").onsubmit = async (e) => {
+    e.preventDefault();
+    $("match-error").textContent = "";
+    $("result").style.display = "none";
+    const fd = new FormData();
+    fd.append("text", $("offer-text").value);
+    const file = $("offer-file").files[0];
+    if (file) fd.append("file", file);
+
+    $("match-btn").disabled = true;
+    $("match-btn").textContent = "Analyse en cours...";
+    try {
+      const r = await fetch("/api/match", { method: "POST", body: fd });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.detail || "Erreur");
+      $("score").textContent = d.score;
+      $("bar").style.width = d.score + "%";
+      $("s-skills").textContent = d.skills + "%";
+      $("s-exp").textContent = d.experience + "%";
+      $("s-edu").textContent = d.education + "%";
+      fillList("strengths", d.strengths);
+      fillList("gaps", d.gaps);
+      $("advice").textContent = d.advice;
+      $("result").style.display = "block";
+    } catch (err) {
+      $("match-error").textContent = err.message;
+    } finally {
+      $("match-btn").disabled = false;
+      $("match-btn").textContent = "Calculer la compatibilité";
+    }
+  };
+  // Affichage du fichier choisi
+const fileInput = $("offer-file");
+
+function updateFileName() {
+  const f = fileInput.files[0];
+  $("file-name").textContent = f ? f.name : "Aucun fichier";
+  $("file-name").classList.toggle("has-file", !!f);
+  $("file-clear").hidden = !f;
+}
+fileInput.onchange = updateFileName;
+$("file-clear").onclick = () => { fileInput.value = ""; updateFileName(); };
+</script>
+<script src="portfolio.js"></script>
+</body>
+</html>
